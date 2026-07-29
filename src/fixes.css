@@ -1,0 +1,16 @@
+/* Full-screen cockpit guardrails: no clipped controls at desktop display sizes. */
+.cockpit { grid-template-rows: 66px minmax(0, 1fr) 76px; }
+.slides, .slide, .home, .hero-panel, .map, .quick-grid, .home-side { min-width: 0; min-height: 0; }
+.home { grid-template-columns: minmax(0, 1fr) 276px; }
+.hero-panel { grid-template-columns: 178px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 115px; }
+.quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mini { min-width: 0; }
+.header-info { flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .cockpit { grid-template-rows: 58px minmax(0, 1fr) 70px; }
+}
+
+@media (max-width: 620px) {
+  .hero-panel { grid-template-columns: 130px minmax(0, 1fr); }
+}
