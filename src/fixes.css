@@ -1,5 +1,34 @@
 /* Full-screen cockpit guardrails: no clipped controls at desktop display sizes. */
 .cockpit { grid-template-rows: 66px minmax(0, 1fr) 76px; }
+.cockpit { touch-action: pan-y; user-select: none; }
+.cockpit button, .cockpit input { user-select: text; }
+.slides { transition: transform 420ms cubic-bezier(.22,.75,.22,1); will-change: transform; }
+.slides.is-dragging { transition: none; }
+.slide { width: 100%; flex-basis: 100%; touch-action: pan-y; }
+.global-footer { padding: 0 28px; }
+.swipe-hint { position: absolute; left: 28px; display: grid; gap: 3px; }
+.swipe-hint span { color: #b8cde0; font: 10px 'DM Mono', monospace; }
+.swipe-hint small { font-size: 7px; color: #69839e; }
+.page-indicator { display: flex; align-items: center; gap: 7px; }
+.page-indicator i { display: block; width: 5px; height: 5px; border-radius: 50%; background: #506276; transition: width 220ms ease, background 220ms ease, box-shadow 220ms ease; }
+.page-indicator i.active { width: 20px; background: #5fc8ff; box-shadow: 0 0 10px #2ebfff99; }
+.dock { margin-left: auto; }
+.dock button { min-width: 82px; }
+.route-view { height: 100%; }
+.route-view .map { height: 100%; }
+.driver-view, .settings-view { height: 100%; display: grid; place-items: center; }
+.driver-card, .settings-card { width: min(780px, 100%); padding: 24px; }
+.driver-card h2, .settings-card h2 { margin: 6px 0 24px; font-size: 24px; }
+.driver-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.driver-stats button, .settings-card > div { min-height: 112px; padding: 16px; border-radius: 12px; background: #ffffff08; text-align: left; display: grid; gap: 7px; }
+.driver-stats b { font: 25px 'DM Mono', monospace; color: #63cbff; }
+.driver-stats span { font-size: 9px; color: #9db0c4; }
+.settings-card > div { min-height: 0; grid-template-columns: 1fr auto; align-items: center; margin-top: 8px; font-size: 11px; color: #b9c9d8; }
+.analytics-view { height: 100%; display: grid; grid-template-rows: auto 110px minmax(0, 1fr); gap: 12px; }
+.analytics-view .trend-grid { margin-top: 0; }
+.analytics-view .sensor-view { min-height: 0; }
+@media (max-width: 900px) { .global-footer { padding: 0 12px; } .swipe-hint { left: 12px; } .driver-card, .settings-card { padding: 18px; } }
+@media (max-width: 620px) { .swipe-hint { display: none; } .page-indicator { gap: 6px; } .driver-stats { gap: 8px; } .driver-stats button { min-height: 92px; padding: 10px; } .driver-stats b { font-size: 18px; } }
 .slides, .slide, .home, .hero-panel, .map, .quick-grid, .home-side { min-width: 0; min-height: 0; }
 .home { grid-template-columns: minmax(0, 1fr) 276px; }
 .hero-panel { grid-template-columns: 178px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 115px; }
